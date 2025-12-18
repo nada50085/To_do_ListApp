@@ -115,7 +115,7 @@ class MyAppState extends State<LoginPage> {
                         
                           validator: (value) {
                             if (value == null || value.length < 6) {
-                              return 'Password must be at least 6 characters';
+                              return 'Minimum 6 characters';
                             }
                             return null;
                           },
@@ -165,7 +165,7 @@ class MyAppState extends State<LoginPage> {
                      ),
                    ),
                           SizedBox(height: 20,),
-                        CustomButton(
+  CustomButton(
   text: "Login",
   onTap: () async {
     if (_formKey.currentState!.validate()) {
@@ -177,6 +177,7 @@ class MyAppState extends State<LoginPage> {
 
         if (user != null) {
            int userId = user['id'];
+           
             Navigator.pushReplacement(
             context,
             MaterialPageRoute(

@@ -55,8 +55,6 @@ class MyAppState extends State<HomePage> {
                       ),
                     ),
                   ),
-                
-             
             ),
           ),
            
@@ -119,14 +117,13 @@ class MyAppState extends State<HomePage> {
         return ListView.builder(
          itemCount: tasks.length,
         itemBuilder: (context, index) {
-      
-      Color tileColor = const Color.fromARGB(255, 246, 245, 247); 
+       
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
         child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: tileColor, 
+            color:Color.fromARGB(255, 246, 245, 247), 
             borderRadius: BorderRadius.circular(20), 
             border: Border.all(
               color:  Color.fromARGB(255, 110, 48, 246), 
@@ -143,7 +140,7 @@ class MyAppState extends State<HomePage> {
           ),
           child: Row(
             children: [
-             
+             //1 Checkbox
               Checkbox(
                 fillColor: MaterialStateProperty.resolveWith<Color?>(
                    (states) {
@@ -165,7 +162,7 @@ class MyAppState extends State<HomePage> {
               ),
               SizedBox(width: 20,),
       
-             
+             //2 Task
               Expanded(
                 child: Text(
                   tasks[index]['taskname'],
@@ -176,7 +173,8 @@ class MyAppState extends State<HomePage> {
                   ),
                 ),
               ),
-      
+
+              //3 Edit button
               IconButton(
                 icon: const Icon(Icons.edit, color: Color.fromARGB(255, 110, 48, 246), ),
                 onPressed: () {
@@ -187,7 +185,7 @@ class MyAppState extends State<HomePage> {
                 },
               ),
       
-              // Delete button
+              // 4 Delete button
               IconButton(
                 icon: const Icon(Icons.delete, color: Color.fromARGB(255, 9, 2, 1)),
                 onPressed: () async {

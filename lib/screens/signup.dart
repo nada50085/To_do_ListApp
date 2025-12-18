@@ -99,7 +99,7 @@ class _SignPageState extends State<SignPage> {
                     obscureText: _obscurePassword,
                     validator: (value) {
                       if (value == null || value.length < 6) {
-                        return 'Min 6 characters';
+                        return 'Minimum 6 characters';
                       }
                       return null;
                     },
@@ -126,12 +126,11 @@ class _SignPageState extends State<SignPage> {
                 ),
                 const SizedBox(height: 20),
 
-                // SignUp Button
                 CustomButton(
                   text: "Sign up",
                   onTap: () async {
                     if (_formKey.currentState!.validate()) {
-                      // تحقق من الإيميل قبل الإدخال
+                      
                       bool exists = await DataBaseUser.instance
                           .isEmailExists(emailController.text);
                       if (exists) {
@@ -141,14 +140,13 @@ class _SignPageState extends State<SignPage> {
                         return;
                       }
 
-                      // إضافة المستخدم وجلب الـ id مباشرة
                       int userId = await DataBaseUser.instance.insertUser(
                         usernameController.text,
                         emailController.text,
                         passwordController.text,
                       );
 
-                      // تنظيف الحقول بعد التسجيل
+                      
                       usernameController.clear();
                       emailController.clear();
                       passwordController.clear();

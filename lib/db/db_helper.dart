@@ -46,6 +46,36 @@ class DataBaseUser {
   /////////////////////////////////////////////
   /////////////////////////////////////////////
   
+  Future<int> insertUser(String username, String email, String password) async {
+  final db = await database;
+  int userId = await db.insert(
+    'users',
+    {
+      'username': username,
+      'email': email,
+      'password': password,
+    },
+  );
+  return userId; 
+}
+
+//  Login user and return user data (including id)
+// checking email and password to login
+  Future<Map<String, dynamic>?> loginUser(String email, String password) async {
+    final db = await database;
+    final result = await db.query(
+      'users',
+      where: 'email = ? AND password = ?',
+      whereArgs: [email, password],
+    );
+    if (result.isNotEmpty) {
+      return result.first; // يحتوي على id, username, email
+    }
+    return null;
+  }
+///////////////////////////////////////////////////////
+/////////////////////////////////////////////////////
+  //get User columns when Id=userId
   Future<Map<String, dynamic>?> getUserById(int userId) async {
   final db = await database;
   final result = await db.query(
@@ -56,7 +86,7 @@ class DataBaseUser {
   return result.isNotEmpty ? result.first : null;
 }
 
-
+//الخاص ب title  ,image
 Future<int> updateUserProfile(int userId, String title, String imagePath) async {
   final db = await database;
   return await db.update(
@@ -70,10 +100,10 @@ Future<int> updateUserProfile(int userId, String title, String imagePath) async 
   );
 }
 
-  /////////////////////////////////////////////
-///////////////////////////////////////////////
 
-  // 🔹 Check if email exists
+  ////////////////////////////////////////////
+  ////////////////////////////////////////////
+  //  Check if email exists
   Future<bool> isEmailExists(String email) async {
     final db = await database;
     final result = await db.query(
@@ -83,24 +113,33 @@ Future<int> updateUserProfile(int userId, String title, String imagePath) async 
     );
     return result.isNotEmpty;
   }
+  
   ////////////////////////////////////////////
-  Future<int> insertTask(String taskname) async {
+  ////////////////////////////////////////////
+  //  Insert task for specific user
+  Future<int> insertTaskForUser(String taskname, int userId) async {
     final db = await database;
     return await db.insert(
       'doingList',
       {
         'taskname': taskname,
         'done': 0,
+        'userId': userId, 
       },
     );
   }
 
-  // READ
-  Future<List<Map<String, dynamic>>> getTasks() async {
+  // Get tasks for specific user
+  Future<List<Map<String, dynamic>>> getTasksForUser(int userId) async {
     final db = await database;
-    return await db.query('doingList');
+    return await db.query(
+      'doingList',
+      where: 'userId = ?',
+      whereArgs: [userId],
+    );
   }
- // 🔹 Update task status for a task (specific user)
+
+ //  Update task status (Done or Undone))
   Future<int> updateTaskStatus(int id, int done) async {
     final db = await database;
     return await db.update(
@@ -110,8 +149,9 @@ Future<int> updateUserProfile(int userId, String title, String imagePath) async 
       whereArgs: [id],
     );
   }
-
-
+/////////////////////////////////////////////////
+////////////////////////////////////////////////
+//Editing Task
   Future<int> updateTask(int id, String taskname) async {
     final db = await database;
     return await db.update(
@@ -123,7 +163,7 @@ Future<int> updateUserProfile(int userId, String title, String imagePath) async 
   }
 
 
-
+//Delete Task
   Future<int> deleteTask(int id) async {
     final db = await database;
     return await db.delete(
@@ -132,57 +172,7 @@ Future<int> updateUserProfile(int userId, String title, String imagePath) async 
       whereArgs: [id],
     );
   }
-  /////////////////////////////////////////////////////
-  //////////////////////////////////////////////////
-  Future<int> insertUser(String username, String email, String password) async {
-  final db = await database;
-  int userId = await db.insert(
-    'users',
-    {
-      'username': username,
-      'email': email,
-      'password': password,
-    },
-  );
-  return userId; // ارجاع userId
-}
 
-// 🔹 Login user and return user data (including id)
-  Future<Map<String, dynamic>?> loginUser(String email, String password) async {
-    final db = await database;
-    final result = await db.query(
-      'users',
-      where: 'email = ? AND password = ?',
-      whereArgs: [email, password],
-    );
-    if (result.isNotEmpty) {
-      return result.first; // يحتوي على id, username, email
-    }
-    return null;
-  }
-
-  // 🔹 Insert task for specific user
-  Future<int> insertTaskForUser(String taskname, int userId) async {
-    final db = await database;
-    return await db.insert(
-      'doingList',
-      {
-        'taskname': taskname,
-        'done': 0,
-        'userId': userId, // ربط المهمة بالمستخدم
-      },
-    );
-  }
-
-  // 🔹 Get tasks for specific user
-  Future<List<Map<String, dynamic>>> getTasksForUser(int userId) async {
-    final db = await database;
-    return await db.query(
-      'doingList',
-      where: 'userId = ?',
-      whereArgs: [userId],
-    );
-  }
 
 ////////////////////////////////////////////////////
 ///////////////////////////////////////////////////
@@ -205,7 +195,4 @@ Future<int> getUndoneTasksCount(int userId) async {
   );
   return Sqflite.firstIntValue(result) ?? 0;
 }
-
-
-
 }

@@ -266,12 +266,8 @@ Future<void> _loadTaskCounts() async {
         ],
       ),
             ),
-      
-           
         ],
       ),
-
-      
       ),
     );
   }
